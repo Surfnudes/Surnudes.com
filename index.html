@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenidos a SurfNudes</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f7f4;
+            color: #2b2d42;
+            line-height: 1.5;
+        }
+        header {
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .logo-box {
+            background-color: #ffffff;
+            color: #1d3557;
+            padding: 10px 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 3px solid #e63946;
+        }
+        .logo-circular {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #1d3557;
+        }
+        header h1 { margin: 10px 0 5px 0; font-size: 2.8rem; }
+        header p { margin: 0; font-size: 1.2rem; opacity: 0.9; }
+        nav {
+            background-color: #1d3557;
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #e63946;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        nav a:hover { color: #a8dadc; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        h2 { text-align: center; color: #1d3557; margin-bottom: 35px; font-size: 2.2rem; }
+        h2::after {
+            content: ''; display: block; width: 80px; height: 4px;
+            background-color: #e63946; margin: 10px auto 0 auto; border-radius: 20px;
+        }
+        .grid-paquetes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e1e8ed; }
+        .card-img {
+            height: 220px; display: flex; align-items: flex-end; padding: 20px;
+            font-weight: bold; font-size: 1.4rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+        }
+        .card-content { padding: 25px; }
+        .detalles-paquete { background-color: #f8f9fa; padding: 12px; border-radius: 6px; margin: 15px 0; font-size: 0.95rem; border-left: 4px solid #457b9d; }
+        .detalles-paquete ul { margin: 5px 0 0 0; padding-left: 20px; }
+        .precio { font-size: 1.5rem; color: #e63946; font-weight: bold; margin: 15px 0; }
+        .btn-accion { display: block; width: 100%; text-align: center; background-color: #e63946; color: white; padding: 12px; text-decoration: none; border-radius: 6px; font-weight: bold; border: none; font-size: 1rem; cursor: pointer; }
+        .btn-accion:hover { background-color: #c32f3a; }
+        .seccion-blanca { background-color: white; padding: 40px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); margin-top: 50px; }
+        .modal-pago { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+        .modal-content { background-color: white; margin: 10% auto; padding: 30px; border-radius: 12px; max-width: 550px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; animation: entradaModal 0.4s ease; }
+        @keyframes entradaModal { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #aaa; cursor: pointer; }
+        .close-btn:hover { color: #333; }
+        .formulario-pago { display: flex; flex-direction: column; gap: 15px; text-align: left; margin-top: 20px; }
+        .grupo-campo { display: flex; flex-direction: column; gap: 5px; }
+        .grupo-campo label { font-weight: bold; color: #1d3557; }
+        .grupo-campo input, .grupo-campo select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+        .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        footer { text-align: center; padding: 40px 20px; background-color: #1d3557; color: white; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="Logo.jpeg" alt="Logo SurfNudes" class="logo-circular">
+            SurfNudes
+        </div>
+        <h1>Bienvenidos a SurfNudes</h1>
+        <p>Expertos en turismo y aventuras</p>
+    </header>
+
+    <nav>
+        <a href="#paquetes">Paquetes Turísticos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="paquetes">
+            <h2>Nuestros Paquetes Turísticos</h2>
+            <div class="grid-paquetes">
+                
+                <div class="card">
+                    <div class="card-img" style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url('images.jpg') center/cover;">
+                        Ruta de la paz
+                    </div>
+                    <div class="card-content">
+                        <h3>!Tu proxima aventura natural te espera!</h3>
+                        <p>Desconectate de la rutina y conectate con nuestra tierra. Disfruta de un paquete todo incluido diseñado para los verdaderos aventureros.</p>
+                        <div class="detalles-paquete">
+                            <strong>Incluye:</strong>
+                            <ul>
+                                <li>Alojamiento.</li>
+                                <li>Transporte ida y vuelta.</li>
+                                <li>Desayno, almuerzo y cena.</li>
+                                <li>Visitas a Cacaopera, Rio sapo y Cascada el cañaveral.</li>
+                            </ul>
+                        </div>
+                        <p class="precio">$150 USD</p>
+                        <button class="btn-accion" onclick="abrirPago(1)">Reservar y Pagar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url('images (1).jpg') center/cover;">
+                        Ruta de las flores
+                    </div>
+                    <div class="card-content">
+                        <h3>!Tu proxima aventura natural te espera!</h3>
+                        <p>Desconectate de la rutina y conectate con nuestra tierra. Disfruta de un paquete todo incluido diseñado para los verdaderos aventureros.</p>
+                        <div class="detalles-paquete">
+                            <strong>Incluye:</strong>
+                            <ul>
+                                <li>Hospedeje.</li>
+                                <li>Transporte ida y vuelta.</li>
+                                <li>Desayno, almuerzo y cena.</li>
+                                <li>Visitas a Cacaopera, Rio sapo y Cascada el cañaveral.</li>  
+                            </ul>
+                        </div>
+                        <p class="precio">$150 USD</p>
+                        <button class="btn-accion" onclick="abrirPago(2)">Reservar y Pagar</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url('images (6).jpg') center/cover;">
+                        Ruta de surf city
+                    </div>
+                    <div class="card-content">
+                        <h3>El esteron y toro de oro</h3>
+                        <p>!Escapate al paraiso con todo incluido!
+Disfruta de dos dias y una noche de purarelajacion en Elesteron  Toro de oro.</p>
+                        <div class="detalles-paquete">
+                            <strong>Incluye:</strong>
+                            <ul>
+                                <li>2 Días y una noche en Hotel la tortuga verde.</li>
+                                <li>Transporte ida y vuelta.</li>
+                                <li>Actividades y tours.</li>
+                                <li>Alimenacion completa.</li>
+
+                            </ul>
+                        </div>
+                        <p class="precio">$235 USD</p>
+                        <button class="btn-accion" onclick="abrirPago(3)">Reservar y Pagar</button>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="contacto" class="seccion-blanca" style="text-align: center;">
+            <h2>Ponte en Contacto</h2>
+            <p>📞 WhatsApp: +503 7201 7985 | ✉️ Correo: contacto@surfnudes.com</p>
+            <div class="redes-sociales">
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://facebook.com" target="_blank">Facebook</a>
+                <a href="https://tiktok.com" target="_blank">TikTok</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="modalPago" class="modal-pago">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarPago()">&times;</span>
+            <h2>Formulario de Pago Seguro</h2>
+            <form class="formulario-pago" onsubmit="event.preventDefault(); alert('¡Simulación de pago exitosa!'); cerrarPago();">
+                <div class="grupo-campo">
+                    <label>Paquete Seleccionado</label>
+                    <select id="paquete-select" disabled required>
+                        <option value="1">Ruta de las flores - $150 USD</option>
+                        <option value="2">Ruta de las flores (Pack 2) - $349 USD</option>
+                        <option value="3">Ruta de surf city - $235 USD</option>
+                    </select>
+                </div>
+                <div class="grupo-campo">
+                    <label>Nombre del Titular</label>
+                    <input type="text" placeholder="Juan Pérez" required>
+                </div>
+                <div class="grupo-campo">
+                    <label>Número de Tarjeta</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="16" required>
+                </div>
+                <div class="fila-doble">
+                    <div class="grupo-campo"><label>Expiración</label><input type="text" placeholder="MM/AA" required></div>
+                    <div class="grupo-campo"><label>CVV</label><input type="password" placeholder="123" required></div>
+                </div>
+                <button type="submit" class="btn-accion" style="margin-top: 10px;">Confirmar y Procesar Pago</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SurfNudes - Viajes, Turismo y Aventura.</p>
+    </footer>
+
+    <script>
+        function abrirPago(idPaquete) {
+            document.getElementById('modalPago').style.display = 'block';
+            document.getElementById('paquete-select').value = idPaquete;
+        }
+        function cerrarPago() {
+            document.getElementById('modalPago').style.display = 'none';
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalPago');
+            if (event.target == modal) { modal.style.display = 'none'; }
+        }
+    </script>
+</body>
+</html>
